@@ -17,6 +17,7 @@ function reset(message='Get a fresh quote for this amount'){
   version++
   clearTimeout(timer)
   current=null
+  walletUI.invalidate()
   for(const id of ['floor','block','impact','out','exact'])set(id,'—')
   el('trade').hidden=true
   el('trade').removeAttribute('href')
@@ -40,11 +41,12 @@ el('flip').onclick=()=>{
   el('amount').value=next
   reset()
   route()
+  walletUI.balances()
 }
 function minimum(){
   if(current)set('floor',display(current.out*(10000n-BigInt(el('slip').value))/10000n,tokens[to][1])+' '+to)
 }
-el('slip').onchange=minimum
+el('slip').onchange=()=>{minimum();walletUI.invalidate()}
 el('refresh').onclick=async()=>{
   const value=el('amount').value.trim()
   try{units(value,tokens[from][1])}catch(e){reset(e.message);return}
@@ -56,7 +58,7 @@ el('refresh').onclick=async()=>{
     const result=await quote(from,value)
     if(id!==version)return
     if(Date.now()-started>=30000)return reset('Quote expired · Refresh to retry')
-    current=result
+    current={...result,asset:from,input:units(value,tokens[from][1])}
     const amount=display(result.out,tokens[to][1])
     const [whole,fraction=""]=amount.split(".")
     const clipped=fraction.length>6
@@ -80,6 +82,7 @@ el('refresh').onclick=async()=>{
     el('refresh').disabled=false
     timer=setTimeout(()=>reset('Quote expired · Refresh to retry'),30000-(Date.now()-started))
     current.deadline=started+30000
+    walletUI.render()
   }catch{if(id===version)reset('Quote unavailable · Check the amount or retry later')}
 }
 function expire(event){
@@ -91,13 +94,16 @@ function expire(event){
 document.addEventListener('visibilitychange',expire)
 el('trade').onclick=expire
 el('close').onclick=()=>document.querySelector('dialog').close()
-function selectPanel(check){
-  el('routePanel').hidden=check
+function selectPanel(check,bridge=false){
+  el('bridgePanel').hidden=!bridge
+  el('bridgeTab').setAttribute('aria-pressed',String(bridge))
+  el('routePanel').hidden=check||bridge
   el('checkPanel').hidden=!check
-  el('routeTab').setAttribute('aria-pressed',String(!check))
+  el('routeTab').setAttribute('aria-pressed',String(!check&&!bridge))
   el('checkTab').setAttribute('aria-pressed',String(check))
   if(check)el('lookup').focus()
 }
+el('bridgeTab').onclick=()=>selectPanel(false,true)
 el('routeTab').onclick=()=>selectPanel(false)
 el('checkTab').onclick=()=>selectPanel(true)
 let lookupId=0

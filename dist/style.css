@@ -54,3 +54,24 @@ footer{padding:0 16px 32px}
 #checkPanel label{font-size:14px}
 @media(max-width:700px){aside{padding-top:6px}}
 .exact{border:0;overflow-wrap:anywhere}.exact summary{color:var(--sub);font-size:13px;padding:12px 0}.exact+.setting{margin-top:0}.setting span{min-width:0;max-width:100%}
+#connect,#review,#confirmTrade,#cancelTrade,#track,#deposit{border:1px solid var(--line);border-radius:13px;width:100%;padding:12px;font-size:16px;letter-spacing:0;margin-top:9px}
+#review,#confirmTrade,#track{background:#3156dd;color:white}
+#bridgeStatus,#walletStatus,#terms,#receiptStatus{overflow-wrap:anywhere;white-space:pre-line}
+#terms strong{padding:0}#terms p{margin:9px 0}
+#terms{font-variant-numeric:tabular-nums}
+#terms,#reviewNote{font-size:14px}
+#reviewDialog{max-height:92dvh}
+#bridgePanel label{font-size:14px}
+#pending button{color:var(--link)}
+#pending a{padding:10px 0}
+#pending{text-align:center}
+#receiptStatus:empty{display:none}
+button:disabled{opacity:.62;cursor:wait}
+.tabs button{white-space:nowrap;font-size:14px}
+@media(max-width:850px){main{gap:8px}aside{padding:12px}}
+@media(max-width:410px){.setting{flex-wrap:wrap}.tabs button{font-size:13px}.row:first-child{flex-wrap:wrap}}
+#funds{margin:9px 0 14px;overflow-wrap:anywhere}
+#parts{display:flex;justify-content:space-between;gap:4px;margin-top:5px}
+#parts button{flex:1;background:var(--card);color:var(--link);border-radius:12px}
+#parts button:disabled{opacity:.5;cursor:default}
+#priceMint{color:var(--link);border:1px solid var(--line);border-radius:12px;width:100%;margin:0 0 12px}
