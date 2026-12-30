@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nexus Swap · NOCK on Base</title>
+<link rel="stylesheet" href="style.css"><script defer src="quote.js"></script><script defer src="app.js"></script></head>
+<body>
+<header><b><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#345cec"/><path d="M8 23V9L24 23V9M8 9h6m4 14h6" fill="none" stroke="white" stroke-width="3"/></svg>Nexus Swap</b><nav><button id="guide">Guide</button><button id="mode" aria-label="Toggle color theme">◐</button></nav></header>
+<main>
+<section>
+<div class="row"><h1>Swap</h1><span class="tag">Quote only</span></div>
+<div class="panel"><label for="amount">You pay</label><div class="row"><input id="amount" value="100" maxlength="48" inputmode="decimal" autocomplete="off"><strong id="from">USDC</strong></div><small>Base</small></div>
+<button id="flip" aria-label="Reverse assets">⇅</button>
+<div class="panel"><span>You receive</span><div class="row"><output id="out">—</output><strong id="to">NOCK</strong></div><small>Base</small></div>
+<details class="exact"><summary>Exact output</summary><span id="exact">—</span></details>
+<div class="row setting"><label for="slip">Slippage tolerance</label><select id="slip"><option value="10">0.1%</option><option value="50" selected>0.5%</option><option value="100">1%</option></select></div>
+<div class="row setting">Minimum at tolerance<span id="floor">—</span></div>
+<button id="refresh">Get quote</button>
+<p role="status" id="status">Read the pool directly on Base</p>
+</section>
+<aside>
+<div class="tabs"><button id="routeTab" aria-pressed="true">Route</button><button id="checkTab" aria-pressed="false">Check Base</button></div><div id="routePanel">
+<div class="row"><h2>Direct pool</h2><span class="net">● Base</span></div>
+<ol><li id="send">USDC on Base</li><li>Aerodrome<small>Direct pool · Fee included</small></li><li id="receive">Wrapped NOCK on Base</li></ol>
+<div class="row setting">Size impact <span id="impact">—</span></div>
+<div class="row setting">Base block <span id="block">—</span></div>
+<p>Gas is extra. Review a fresh price and minimum on the exchange before signing.</p>
+<a id="trade" target="_blank" rel="noopener noreferrer" hidden>Open Aerodrome ↗</a>
+<details><summary>Using native NOCK?</summary><p id="native"></p><p>Bridge execution and private transfers are unavailable here.</p></details>
+<details><summary>Quote history</summary><div id="history">No quotes this session</div></details>
+</div><div id="checkPanel" hidden><h2>Check Base</h2><p>Look up a balance or inspect a transaction. Your query goes to the public Base RPC.</p><label for="lookup">Base address or transaction hash</label><input id="lookup" autocomplete="off" maxlength="66" placeholder="0x…"><button id="check">Look up</button><div role="status" id="results"></div><a id="scan" hidden target="_blank" rel="noreferrer">View on BaseScan ↗</a></div>
+</aside></main>
+<footer>Independent Nockchain tool · No deposits or signatures</footer>
+<dialog><div class="close"><button id="close" aria-label="Close guide">×</button></div>
+<h2>Reading your quote</h2><p>Enter an amount and select Get quote. Use the arrows to reverse direction. Your browser sends the amount and token to the public Base RPC. No wallet is required.</p>
+<p>Size impact compares your rate with a trade one hundredth the size, rounded down to whole token units at the smallest denomination. Tiny amounts may show rounding effects.</p>
+<p>The minimum applies your tolerance to the estimate. It is for comparison only. Aerodrome sets its own route and limits. Confirm the tokens, amount and network there.</p>
+<p>Quotes expire after 30 seconds. History stays in this tab until you reload. Base trades are public.</p><div id="addresses"></div></dialog>
+</body></html>
